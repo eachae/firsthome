@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>태양계 — COSMOS 우주과학</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/solar.css">
+</head>
+<body>
+<div class="stars"></div>
+
+<header>
+  <div class="shell">
+    <nav>
+      <a class="logo" href="index.html">COS<span>MOS</span></a>
+      <a href="index.html#about">소개</a>
+      <a class="on" href="solar.html">태양계</a>
+      <a href="solar3d.html">태양계 3D</a>
+      <a href="index.html#topics">탐구 주제</a>
+      <a href="index.html#contact">문의</a>
+    </nav>
+  </div>
+</header>
+
+<div class="shell">
+  <div class="hero">
+    <span class="eyebrow">SOLAR SYSTEM</span>
+    <h1>태양과 <em>여덟 행성</em></h1>
+    <p>태양계는 태양과 그 중력에 묶여 도는 천체들의 모임입니다.
+       행성 하나하나를 비교해 보면, 같은 태양을 도는데도 전혀 다른 세계라는 걸 알 수 있어요.</p>
+    <a class="btn" href="#planets">행성 보러 가기</a>
+    <a class="btn ghost" href="index.html">홈으로</a>
+  </div>
+</div>
+
+<div class="shell">
+<div class="layout single">
+
+  <main>
+    <section class="block" id="order">
+      <h2>태양에서부터의 순서</h2>
+      <p class="sub">점을 보면 바깥쪽 행성일수록 간격이 훨씬 벌어진다는 걸 알 수 있어요. (거리는 실제 비율이 아니라 보기 쉽게 줄인 것입니다.)</p>
+      <div class="orbit-strip">
+        <div class="orbit-line">
+          <i class="dot sun" style="left:0%"><span>태양</span></i>
+          <i class="dot" style="left:9%"><span>수성</span></i>
+          <i class="dot" style="left:17%"><span>금성</span></i>
+          <i class="dot" style="left:25%"><span>지구</span></i>
+          <i class="dot" style="left:34%"><span>화성</span></i>
+          <i class="dot" style="left:52%"><span>목성</span></i>
+          <i class="dot" style="left:67%"><span>토성</span></i>
+          <i class="dot" style="left:82%"><span>천왕성</span></i>
+          <i class="dot" style="left:95%"><span>해왕성</span></i>
+        </div>
+      </div>
+      <p class="sub sub-tight">수성·금성·지구·화성은 단단한 땅을 가진 <b>지구형 행성</b>,
+         목성·토성·천왕성·해왕성은 크고 주로 기체와 얼음으로 된 <b>목성형 행성</b>입니다.</p>
+    </section>
+
+    <section class="block" id="planets">
+      <h2>행성 하나씩 보기</h2>
+      <p class="sub">아래 버튼으로 지구형 행성과 목성형 행성을 전환해 볼 수 있습니다.</p>
+
+      <div class="seg" role="tablist" aria-label="행성 분류">
+        <button class="seg-btn on" data-filter="all">전체</button>
+        <button class="seg-btn" data-filter="terrestrial">지구형 행성</button>
+        <button class="seg-btn" data-filter="jovian">목성형 행성</button>
+      </div>
+      <button class="sfx-toggle" id="sfxToggle" aria-pressed="true" title="효과음 켜기 / 끄기">🔊 효과음</button>
+      <p class="seg-desc" id="segDesc">태양과 여덟 행성, 그리고 그 사이의 소행성대까지 모두 보여 줍니다.</p>
+      <div class="planet-grid">
+      <div class="planet wide pickable" data-group="sun" role="button" tabindex="0">
+        <div class="ball c-sun"></div>
+        <div>
+          <h3>태양</h3><span class="en">THE SUN</span>
+          <p>스스로 빛을 내는 별입니다. 태양계 전체 질량의 99% 이상을 차지해서, 나머지 천체들을 모두 붙잡아 돌게 합니다.</p>
+          <dl class="facts">
+            <div><dt>지름</dt><dd>약 139만 km</dd></div>
+            <div><dt>지구 대비</dt><dd>약 109배</dd></div>
+            <div><dt>표면 온도</dt><dd>약 5,500℃</dd></div>
+          </dl>
+        </div>
+      </div>
+      <div class="planet pickable" data-group="terrestrial" role="button" tabindex="0">
+        <div class="ball c-mercury"></div>
+        <div>
+          <h3>수성</h3><span class="en">MERCURY</span>
+          <p>태양에서 가장 가깝고 가장 작은 행성. 공기가 거의 없어서 낮과 밤의 온도 차가 극단적으로 큽니다.</p>
+          <dl class="facts">
+            <div><dt>지름</dt><dd>약 4,879 km</dd></div>
+            <div><dt>태양까지</dt><dd>0.39 AU</dd></div>
+            <div><dt>공전 주기</dt><dd>약 88일</dd></div>
+            <div><dt>위성</dt><dd>없음</dd></div>
+          </dl>
+        </div>
+      </div>
+      <div class="planet pickable" data-group="terrestrial" role="button" tabindex="0">
+        <div class="ball c-venus"></div>
+        <div>
+          <h3>금성</h3><span class="en">VENUS</span>
+          <p>태양계에서 표면이 가장 뜨거운 행성입니다. 두꺼운 이산화탄소 대기가 열을 가둬서, 수성보다 멀지만 더 뜨겁습니다.</p>
+          <dl class="facts">
+            <div><dt>지름</dt><dd>약 12,104 km</dd></div>
+            <div><dt>태양까지</dt><dd>0.72 AU</dd></div>
+            <div><dt>공전 주기</dt><dd>약 225일</dd></div>
+            <div><dt>표면 온도</dt><dd>약 460℃</dd></div>
+          </dl>
+        </div>
+      </div>
+      <div class="planet pickable" data-group="terrestrial" role="button" tabindex="0">
+        <div class="ball c-earth"></div>
+        <div>
+          <h3>지구</h3><span class="en">EARTH</span>
+          <p>지금까지 생명이 확인된 유일한 행성. 액체 상태의 물과 숨 쉴 수 있는 대기, 그리고 큰 위성인 달을 가지고 있습니다.</p>
+          <dl class="facts">
+            <div><dt>지름</dt><dd>약 12,756 km</dd></div>
+            <div><dt>태양까지</dt><dd>1 AU (약 1억 5천만 km)</dd></div>
+            <div><dt>공전 주기</dt><dd>약 365일</dd></div>
+            <div><dt>위성</dt><dd>1개 (달)</dd></div>
+          </dl>
+        </div>
+      </div>
+      <div class="planet pickable" data-group="terrestrial" role="button" tabindex="0">
+        <div class="ball c-mars"></div>
+        <div>
+          <h3>화성</h3><span class="en">MARS</span>
+          <p>붉은 흙(산화철) 때문에 붉게 보입니다. 과거에 물이 흐른 흔적이 있어 탐사선이 가장 많이 찾아가는 행성입니다.</p>
+          <dl class="facts">
+            <div><dt>지름</dt><dd>약 6,792 km</dd></div>
+            <div><dt>태양까지</dt><dd>1.52 AU</dd></div>
+            <div><dt>공전 주기</dt><dd>약 687일</dd></div>
+            <div><dt>위성</dt><dd>2개</dd></div>
+          </dl>
+        </div>
+      </div>
+      <div class="planet wide pickable" data-group="belt" role="button" tabindex="0">
+        <div class="ball c-belt"></div>
+        <div>
+          <h3>소행성대</h3><span class="en">ASTEROID BELT</span>
+          <p>화성과 목성 사이에 있는, 작은 암석 천체들이 모여 있는 영역입니다. 행성이 되지 못하고 남은 조각들로 보고 있어요. 여기를 경계로 안쪽은 암석 행성, 바깥쪽은 거대 행성이 자리합니다.</p>
+          <dl class="facts">
+            <div><dt>위치</dt><dd>화성 ~ 목성 사이</dd></div>
+            <div><dt>태양까지</dt><dd>약 2.2 ~ 3.2 AU</dd></div>
+            <div><dt>가장 큰 천체</dt><dd>세레스 (왜소행성)</dd></div>
+          </dl>
+        </div>
+      </div>
+      <div class="planet pickable" data-group="jovian" role="button" tabindex="0">
+        <div class="ball c-jupiter"></div>
+        <div>
+          <h3>목성</h3><span class="en">JUPITER</span>
+          <p>태양계에서 가장 큰 행성. 표면의 '대적점'은 수백 년 이어진 거대한 폭풍입니다.</p>
+          <dl class="facts">
+            <div><dt>지름</dt><dd>약 142,984 km</dd></div>
+            <div><dt>지구 대비</dt><dd>약 11배</dd></div>
+            <div><dt>태양까지</dt><dd>5.2 AU</dd></div>
+            <div><dt>공전 주기</dt><dd>약 12년</dd></div>
+          </dl>
+        </div>
+      </div>
+      <div class="planet pickable" data-group="jovian" role="button" tabindex="0">
+        <div class="ball c-saturn"></div>
+        <div>
+          <h3>토성</h3><span class="en">SATURN</span>
+          <p>뚜렷한 고리로 유명합니다. 고리는 하나의 판이 아니라 수많은 얼음과 돌 조각이 모여 있는 것입니다.</p>
+          <dl class="facts">
+            <div><dt>지름</dt><dd>약 120,536 km</dd></div>
+            <div><dt>태양까지</dt><dd>9.5 AU</dd></div>
+            <div><dt>공전 주기</dt><dd>약 29년</dd></div>
+            <div><dt>특징</dt><dd>얼음 고리</dd></div>
+          </dl>
+        </div>
+      </div>
+      <div class="planet pickable" data-group="jovian" role="button" tabindex="0">
+        <div class="ball c-uranus"></div>
+        <div>
+          <h3>천왕성</h3><span class="en">URANUS</span>
+          <p>자전축이 거의 옆으로 누워 있어서, 공처럼 구르듯 돌며 태양을 공전합니다.</p>
+          <dl class="facts">
+            <div><dt>지름</dt><dd>약 51,118 km</dd></div>
+            <div><dt>태양까지</dt><dd>19.2 AU</dd></div>
+            <div><dt>공전 주기</dt><dd>약 84년</dd></div>
+            <div><dt>자전축 기울기</dt><dd>약 98°</dd></div>
+          </dl>
+        </div>
+      </div>
+      <div class="planet pickable" data-group="jovian" role="button" tabindex="0">
+        <div class="ball c-neptune"></div>
+        <div>
+          <h3>해왕성</h3><span class="en">NEPTUNE</span>
+          <p>태양에서 가장 먼 행성이며, 태양계에서 가장 빠른 바람이 부는 곳으로 알려져 있습니다.</p>
+          <dl class="facts">
+            <div><dt>지름</dt><dd>약 49,528 km</dd></div>
+            <div><dt>태양까지</dt><dd>30.1 AU</dd></div>
+            <div><dt>공전 주기</dt><dd>약 165년</dd></div>
+            <div><dt>위성</dt><dd>14개 이상</dd></div>
+          </dl>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <section class="block" id="compare">
+      <h2>한눈에 비교</h2>
+      <p class="sub">숫자를 나란히 놓으면 차이가 더 잘 보입니다.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>행성</th><th>분류</th><th>지름</th><th>태양까지</th><th>공전 주기</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>수성</td><td>지구형</td><td>4,879 km</td><td>0.39 AU</td><td>88일</td></tr>
+            <tr><td>금성</td><td>지구형</td><td>12,104 km</td><td>0.72 AU</td><td>225일</td></tr>
+            <tr><td>지구</td><td>지구형</td><td>12,756 km</td><td>1 AU</td><td>365일</td></tr>
+            <tr><td>화성</td><td>지구형</td><td>6,792 km</td><td>1.52 AU</td><td>687일</td></tr>
+            <tr><td>목성</td><td>목성형</td><td>142,984 km</td><td>5.2 AU</td><td>약 12년</td></tr>
+            <tr><td>토성</td><td>목성형</td><td>120,536 km</td><td>9.5 AU</td><td>약 29년</td></tr>
+            <tr><td>천왕성</td><td>목성형</td><td>51,118 km</td><td>19.2 AU</td><td>약 84년</td></tr>
+            <tr><td>해왕성</td><td>목성형</td><td>49,528 km</td><td>30.1 AU</td><td>약 165년</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">
+        AU(천문단위)는 지구와 태양 사이의 평균 거리로, 약 1억 5천만 km입니다.<br>
+        위성 개수는 새로 발견되면서 계속 늘어나므로, 수업에서 사용할 때는
+        <b>NASA 태양계 자료에서 최신 숫자를 확인</b>해 주세요.
+      </p>
+    </section>
+  </main>
+
+
+</div>
+</div>
+
+
+<!-- 가운데 팝업: 태양계 문제 -->
+<div class="modal" id="quizModal" hidden>
+  <div class="modal-dim" data-close></div>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-head">
+      <div>
+        <h2 id="modalTitle">태양계 문제</h2>
+        <p class="modal-sub" id="modalSub">카드를 보고 풀어 보세요.</p>
+      </div>
+      <button class="modal-x" data-close aria-label="닫기">✕</button>
+    </div>
+    <div class="modal-body">
+    <div class="quiz" data-answer="2">
+        <div class="meta"><span class="q-no">Q 01</span><span class="q-lv">기초</span></div>
+        <h4>태양에서 세 번째로 가까운 행성은?</h4>
+        <ul class="choices">
+          <li><button>수성</button></li>
+          <li><button>금성</button></li>
+          <li><button>지구</button></li>
+        </ul>
+        <div class="answer"><b>정답: 지구</b> — 수성 · 금성 · 지구 순서입니다.</div>
+      </div>
+    <div class="quiz" data-answer="1">
+        <div class="meta"><span class="q-no">Q 02</span><span class="q-lv">중급</span></div>
+        <h4>금성이 수성보다 태양에서 멀면서도 더 뜨거운 이유는?</h4>
+        <ul class="choices">
+          <li><button>태양 쪽으로 기울어져 있어서</button></li>
+          <li><button>두꺼운 대기가 열을 가둬서</button></li>
+          <li><button>스스로 열을 내는 행성이라서</button></li>
+        </ul>
+        <div class="answer"><b>정답: 두꺼운 대기가 열을 가둬서</b> — 이산화탄소 대기의 온실 효과 때문입니다.</div>
+      </div>
+    <div class="quiz" data-answer="0">
+        <div class="meta"><span class="q-no">Q 03</span><span class="q-lv">기초</span></div>
+        <h4>토성의 고리는 무엇으로 되어 있을까요?</h4>
+        <ul class="choices">
+          <li><button>수많은 얼음과 돌 조각</button></li>
+          <li><button>하나로 이어진 단단한 판</button></li>
+          <li><button>빛이 만든 착시</button></li>
+        </ul>
+        <div class="answer"><b>정답: 수많은 얼음과 돌 조각</b> — 작은 조각들이 각각 토성을 돌고 있습니다.</div>
+      </div>
+    <div class="quiz" data-answer="2">
+        <div class="meta"><span class="q-no">Q 04</span><span class="q-lv hard">심화</span></div>
+        <h4>'1 AU'는 어떤 거리를 뜻할까요?</h4>
+        <ul class="choices">
+          <li><button>빛이 1년 동안 가는 거리</button></li>
+          <li><button>지구에서 달까지의 거리</button></li>
+          <li><button>지구에서 태양까지의 평균 거리</button></li>
+        </ul>
+        <div class="answer"><b>정답: 지구에서 태양까지의 평균 거리</b> — 약 1억 5천만 km이고, 태양계 안의 거리를 잴 때 씁니다.</div>
+      </div>
+      <div class="result" id="quizResult" hidden>
+        <div class="result-badge" id="resultBadge">🎉</div>
+        <h3 id="resultTitle">다 풀었어요!</h3>
+        <p id="resultText">맞힌 개수를 확인해 보세요.</p>
+        <p class="result-score"><span id="scoreline">0 / 4</span></p>
+        <span id="scorebig" hidden>0점</span>
+        <button class="btn ghost" id="retryBtn">다시 풀기</button>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <div class="dots" id="quizDots"></div>
+      <span class="step" id="stepLabel">1 / 4</span>
+      <button class="nav-btn" id="prevBtn">← 이전</button>
+      <button class="nav-btn primary" id="nextBtn" disabled>다음 문제 →</button>
+    </div>
+  </div>
+</div>
+
+<footer><div class="shell">© 2026 COSMOS 우주과학 수업 · 수업용으로 제작된 페이지입니다.</div></footer>
+
+<script src="js/sfx.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

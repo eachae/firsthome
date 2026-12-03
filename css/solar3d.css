@@ -1,0 +1,123 @@
+/* 태양계 3D 페이지 전용 스타일 (solar3d.html)
+   공통 변수·헤더는 style.css 를 먼저 불러온 뒤 이 파일을 불러옵니다.
+   규칙은 ../스타일.md 참고. */
+
+.page-3d .stars{opacity:.35}          /* 3D 별이 있으므로 배경 별은 약하게 */
+
+/* ── 3D 무대 ──────────────────────────── */
+.stage{
+  position:relative; width:100%; height:min(76vh,760px);
+  border-bottom:1px solid var(--line); overflow:hidden;
+  background:radial-gradient(1200px 700px at 50% 40%, #0a0a16, #000);
+  touch-action:none;
+}
+.stage canvas{display:block; width:100%; height:100%}
+
+/* 이름표 */
+.labels{position:absolute; inset:0; pointer-events:none; overflow:hidden}
+.label{
+  position:absolute;
+  font-size:.72rem; letter-spacing:.06em; color:var(--text);
+  background:rgba(5,5,12,.55); border:1px solid var(--line);
+  padding:2px 8px; border-radius:999px; white-space:nowrap;
+  transform:translate(-50%,-50%); pointer-events:none;
+}
+.label.sun{color:var(--warn); border-color:rgba(251,191,36,.35)}
+.labels[hidden]{display:none}
+
+/* 불러오는 중 / 오류 */
+.stage-msg{
+  position:absolute; inset:0; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; gap:14px;
+  color:var(--muted); font-size:.9rem; text-align:center; padding:24px;
+  background:rgba(0,0,0,.65);
+}
+.stage-msg[hidden]{display:none}
+.spinner{
+  width:28px; height:28px; border-radius:50%;
+  border:2px solid var(--line); border-top-color:var(--accent);
+  animation:spin .9s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){ .spinner{animation:none} }
+
+/* 안내 문구 */
+.hint{
+  position:absolute; top:16px; left:16px; max-width:min(90%,420px);
+  font-size:.78rem; color:var(--muted);
+  background:rgba(5,5,12,.55); border:1px solid var(--line);
+  padding:8px 14px; border-radius:999px; backdrop-filter:blur(6px);
+  transition:opacity .4s;
+}
+.hint b{color:var(--accent); font-weight:600}
+.hint.fade{opacity:0}
+
+/* ── 조작 패널 ────────────────────────── */
+.panel{
+  position:absolute; left:50%; bottom:16px; transform:translateX(-50%);
+  display:flex; align-items:center; gap:12px; flex-wrap:wrap; justify-content:center;
+  padding:10px 14px; max-width:calc(100% - 32px);
+  background:rgba(5,5,12,.72); border:1px solid var(--line);
+  border-radius:16px; backdrop-filter:blur(10px);
+}
+.p-btn{
+  cursor:pointer; font-family:inherit; font-size:.82rem; font-weight:700;
+  border:none; border-radius:999px; padding:8px 16px; color:#05050a;
+  background:linear-gradient(90deg,var(--accent),var(--accent2));
+}
+.p-range{display:flex; align-items:center; gap:8px; font-size:.78rem; color:var(--muted)}
+.p-range b{color:var(--text); font-size:.78rem; min-width:36px; text-align:right}
+.p-range input{
+  width:110px; accent-color:#7dd3fc; background:none;
+}
+.p-toggles{display:flex; gap:6px}
+.p-chip{
+  cursor:pointer; font-family:inherit; font-size:.76rem;
+  background:none; color:var(--muted);
+  border:1px solid var(--line); border-radius:999px; padding:6px 12px;
+}
+.p-chip:hover{color:var(--text)}
+.p-chip.on{color:var(--text); border-color:var(--accent)}
+.p-select{
+  font-family:inherit; font-size:.78rem; color:var(--text);
+  background:var(--panel); border:1px solid var(--line);
+  border-radius:999px; padding:7px 12px; cursor:pointer;
+}
+
+/* ── 행성 정보 패널 ───────────────────── */
+.info{
+  position:absolute; top:16px; right:16px; width:min(300px,calc(100% - 32px));
+  background:linear-gradient(160deg,rgba(19,19,31,.95),rgba(7,7,12,.95));
+  border:1px solid var(--line); border-radius:18px; padding:20px;
+  backdrop-filter:blur(10px); animation:infoIn .22s ease-out;
+}
+.info[hidden]{display:none}
+@keyframes infoIn{from{opacity:0; transform:translateX(14px)} to{opacity:1; transform:none}}
+@media (prefers-reduced-motion:reduce){ .info{animation:none} }
+.info-x{
+  position:absolute; top:14px; right:14px; cursor:pointer;
+  width:26px; height:26px; border-radius:50%; line-height:1;
+  background:none; border:1px solid var(--line); color:var(--muted); font-family:inherit;
+}
+.info-x:hover{color:var(--text)}
+.info-en{font-size:.68rem; letter-spacing:.16em; color:var(--accent)}
+.info h3{margin:4px 0 8px; font-size:1.2rem}
+.info p{margin:0 0 14px; color:var(--muted); font-size:.86rem; line-height:1.6}
+.info-facts{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:0 0 14px}
+.info-facts dt{font-size:.68rem; color:var(--muted); letter-spacing:.06em; margin-bottom:2px}
+.info-facts dd{margin:0; font-size:.84rem; font-weight:600}
+.info-more{font-size:.78rem}
+
+/* 아래 설명 */
+.note3d{
+  margin-top:20px; font-size:.84rem; color:var(--muted);
+  border-left:2px solid var(--line); padding-left:14px;
+}
+
+@media (max-width:760px){
+  .stage{height:62vh}
+  .hint{display:none}
+  .info{top:auto; bottom:92px; right:16px; left:16px; width:auto}
+  .panel{gap:8px; padding:8px 10px}
+  .p-range input{width:80px}
+}

@@ -1,0 +1,167 @@
+/* COSMOS 우주과학 홈페이지 — 전체 스타일
+   컨셉/컬러/컴포넌트 규칙은 ../스타일.md 를 따릅니다.
+   색은 반드시 :root 변수를 사용하세요. */
+
+  :root{
+    --bg:#000000;
+    --bg2:#07070c;
+    --panel:#0d0d14;
+    --panel2:#121220;
+    --line:#1f1f2e;
+    --text:#f2f3f7;
+    --muted:#8b8fa3;
+    --accent:#7dd3fc;   /* 성간 블루 */
+    --accent2:#c4b5fd;  /* 네뷸라 바이올렛 */
+    --warn:#fbbf24;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:"Pretendard","Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+    line-height:1.7; -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--accent); text-decoration:none}
+
+  /* ── 별 배경 ───────────────────────────── */
+  .stars{
+    position:fixed; inset:0; z-index:-2; pointer-events:none;
+    background:
+      radial-gradient(1200px 600px at 75% -10%, rgba(125,211,252,.10), transparent 70%),
+      radial-gradient(900px 600px at 10% 20%, rgba(196,181,253,.08), transparent 70%),
+      var(--bg);
+  }
+  .stars::after{
+    content:""; position:absolute; inset:0;
+    background-image:
+      radial-gradient(1.4px 1.4px at 20% 30%, #fff, transparent),
+      radial-gradient(1.2px 1.2px at 70% 15%, #fff, transparent),
+      radial-gradient(1px 1px at 45% 65%, #cfe8ff, transparent),
+      radial-gradient(1.6px 1.6px at 85% 55%, #fff, transparent),
+      radial-gradient(1px 1px at 12% 80%, #fff, transparent),
+      radial-gradient(1.2px 1.2px at 60% 88%, #e9d5ff, transparent),
+      radial-gradient(1px 1px at 33% 12%, #fff, transparent),
+      radial-gradient(1px 1px at 92% 82%, #fff, transparent);
+    opacity:.55; animation:twinkle 6s ease-in-out infinite alternate;
+  }
+  @keyframes twinkle{from{opacity:.3} to{opacity:.75}}
+  @media (prefers-reduced-motion:reduce){ .stars::after{animation:none} }
+
+  /* ── 레이아웃 ──────────────────────────── */
+  .shell{max-width:1200px; margin:0 auto; padding:0 24px}
+  /* 사이드바 없는 1단 레이아웃 */
+  .layout.single{grid-template-columns:minmax(0,1fr)}
+  .layout{
+    display:grid; grid-template-columns:minmax(0,1fr) 340px; gap:40px;
+    align-items:start; padding:40px 0 80px;
+  }
+
+  /* ── 헤더 ──────────────────────────────── */
+  header{border-bottom:1px solid var(--line); background:rgba(0,0,0,.6); backdrop-filter:blur(8px);
+         position:sticky; top:0; z-index:10}
+  nav{display:flex; align-items:center; gap:26px; padding:16px 0; font-size:.92rem}
+  .logo{font-weight:800; letter-spacing:.14em; margin-right:auto; font-size:1rem}
+  .logo span{color:var(--accent)}
+  nav a{color:var(--muted)} nav a:hover{color:var(--text)}
+  nav a.on{color:var(--text)}
+  a.logo{color:var(--text)}
+  .sub-tight{margin:0}
+
+  /* ── 히어로 ────────────────────────────── */
+  .hero{padding:80px 0 56px; border-bottom:1px solid var(--line)}
+  .eyebrow{
+    display:inline-block; font-size:.74rem; letter-spacing:.2em; color:var(--accent);
+    border:1px solid var(--line); border-radius:999px; padding:5px 14px; margin-bottom:22px;
+  }
+  .hero h1{
+    font-size:clamp(2.1rem,5.5vw,3.6rem); line-height:1.15; margin:0 0 18px; letter-spacing:-.03em;
+  }
+  .hero h1 em{
+    font-style:normal;
+    background:linear-gradient(90deg,var(--accent),var(--accent2));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .hero p{color:var(--muted); font-size:1.08rem; max-width:620px; margin:0 0 30px}
+  .btn{display:inline-block; padding:12px 24px; border-radius:999px; font-weight:700; font-size:.95rem;
+       background:linear-gradient(90deg,var(--accent),var(--accent2)); color:#05050a}
+  .btn.ghost{background:none; border:1px solid var(--line); color:var(--text); margin-left:10px}
+
+  /* ── 섹션 ──────────────────────────────── */
+  section.block{padding:56px 0; border-bottom:1px solid var(--line)}
+  section.block:last-of-type{border-bottom:none}
+  h2{font-size:1.4rem; margin:0 0 6px; letter-spacing:-.02em}
+  .sub{color:var(--muted); margin:0 0 26px; font-size:.95rem}
+
+  .grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px}
+  .card{
+    background:linear-gradient(160deg,var(--panel2),var(--panel));
+    border:1px solid var(--line); border-radius:16px; padding:22px;
+    transition:border-color .2s, transform .2s;
+  }
+  .card:hover{border-color:#32324a; transform:translateY(-2px)}
+  a.card{display:block; color:var(--text)}
+  a.card h3{color:var(--accent)}
+  .card .ico{font-size:1.4rem; display:block; margin-bottom:10px}
+  .card h3{margin:0 0 6px; font-size:1.05rem}
+  .card p{margin:0; color:var(--muted); font-size:.9rem}
+
+  ol.steps{margin:0; padding-left:20px; color:var(--muted)}
+  ol.steps li{margin-bottom:10px}
+  ol.steps b{color:var(--text)}
+
+  /* ── 사이드바 ──────────────────────────── */
+  aside{position:sticky; top:72px}
+  .side-head{
+    display:flex; align-items:baseline; gap:8px; margin-bottom:14px;
+  }
+  .side-head h2{font-size:1.05rem; margin:0}
+  .side-head small{color:var(--muted); font-size:.78rem; margin-left:auto}
+
+  .quiz{
+    background:linear-gradient(160deg,#13131f,#0a0a11);
+    border:1px solid var(--line); border-radius:18px; padding:20px; margin-bottom:14px;
+    position:relative; overflow:hidden;
+  }
+  .quiz::before{
+    content:""; position:absolute; top:0; left:0; right:0; height:2px;
+    background:linear-gradient(90deg,var(--accent),var(--accent2),transparent);
+  }
+  .quiz .meta{
+    display:flex; align-items:center; gap:8px; margin-bottom:10px;
+  }
+  .q-no{
+    font-size:.72rem; letter-spacing:.12em; color:var(--accent);
+    border:1px solid var(--line); border-radius:6px; padding:2px 8px;
+  }
+  .q-lv{font-size:.72rem; color:var(--muted)}
+  .q-lv.hard{color:var(--warn)}
+  .quiz h4{margin:0 0 14px; font-size:.98rem; line-height:1.55; font-weight:600}
+  .choices{list-style:none; margin:0 0 14px; padding:0; display:grid; gap:8px}
+  .choices button{
+    width:100%; text-align:left; cursor:pointer;
+    background:#0f0f1a; color:var(--text); border:1px solid var(--line);
+    border-radius:10px; padding:9px 12px; font-size:.88rem; font-family:inherit;
+    transition:border-color .15s, background .15s;
+  }
+  .choices button:hover{border-color:#3a3a56; background:#151523}
+  .choices button.ok{border-color:#34d399; background:rgba(52,211,153,.12)}
+  .choices button.no{border-color:#f87171; background:rgba(248,113,113,.12)}
+  .answer{
+    display:none; font-size:.85rem; color:var(--muted);
+    border-top:1px dashed var(--line); padding-top:12px;
+  }
+  .answer.show{display:block}
+  .answer b{color:var(--accent)}
+
+  .side-foot{
+    border:1px dashed var(--line); border-radius:14px; padding:16px;
+    color:var(--muted); font-size:.85rem; text-align:center;
+  }
+  .score{color:var(--text); font-weight:700}
+
+  footer{border-top:1px solid var(--line); padding:30px 0; color:var(--muted); font-size:.85rem}
+
+  @media (max-width:900px){
+    .layout{grid-template-columns:1fr; gap:48px}
+    aside{position:static}
+  }

@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>COSMOS — 우주과학 탐구</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="stars"></div>
+
+<header>
+  <div class="shell">
+    <nav>
+      <a class="logo" href="index.html">COS<span>MOS</span></a>
+      <a href="#about">소개</a>
+      <a href="solar.html">태양계</a>
+      <a href="solar3d.html">태양계 3D</a>
+      <a href="#topics">탐구 주제</a>
+      <a href="#class">수업 흐름</a>
+      <a href="#contact">문의</a>
+    </nav>
+  </div>
+</header>
+
+<div class="shell">
+  <div class="hero">
+    <span class="eyebrow">SPACE SCIENCE</span>
+    <h1>지구 밖을 배우면<br><em>지금 여기</em>가 다르게 보입니다</h1>
+    <p>행성과 별, 블랙홀과 우주 탐사를 다루는 우주과학 수업입니다.
+       어려운 공식보다 "왜 그럴까"를 먼저 묻고, 눈으로 확인하며 배웁니다.</p>
+    <a class="btn" href="#topics">탐구 주제 보기</a>
+    <a class="btn ghost" href="#contact">수업 문의</a>
+  </div>
+</div>
+
+<div class="shell">
+<div class="layout">
+
+  <!-- ══ 본문 ══ -->
+  <main>
+    <section class="block" id="about">
+      <h2>이 수업은</h2>
+      <p class="sub">우주를 '외울 것'이 아니라 '관찰할 것'으로 다룹니다.</p>
+      <div class="grid">
+        <div class="card"><span class="ico">🔭</span><h3>직접 관측</h3>
+          <p>달의 모양, 계절별 별자리를 실제로 찾아보며 하늘을 읽는 법을 익힙니다.</p></div>
+        <div class="card"><span class="ico">🪐</span><h3>스케일 감각</h3>
+          <p>태양계의 거리와 크기를 몸으로 비교해 숫자를 감각으로 바꿉니다.</p></div>
+        <div class="card"><span class="ico">🚀</span><h3>최신 탐사</h3>
+          <p>현재 진행 중인 우주 탐사 소식을 함께 읽고 이야기합니다.</p></div>
+      </div>
+    </section>
+
+    <section class="block" id="topics">
+      <h2>탐구 주제</h2>
+      <p class="sub">대상과 수업 시간에 맞춰 조합합니다.</p>
+      <div class="grid">
+        <a class="card" href="solar.html"><span class="ico">☀️</span><h3>태양계 여행 →</h3><p>여덟 행성의 특징과 거리, 위성과 소행성대. 전용 페이지로 이동합니다.</p></a>
+        <div class="card"><span class="ico">🌙</span><h3>달과 조석</h3><p>달의 위상 변화, 일식과 월식, 밀물과 썰물.</p></div>
+        <div class="card"><span class="ico">✨</span><h3>별의 일생</h3><p>별의 탄생부터 초신성, 중성자별과 블랙홀까지.</p></div>
+        <div class="card"><span class="ico">🌌</span><h3>은하와 우주의 크기</h3><p>우리은하의 구조, 광년이라는 단위의 의미.</p></div>
+        <div class="card"><span class="ico">🛰️</span><h3>인공위성과 탐사선</h3><p>위성이 떨어지지 않는 이유, 탐사선이 가는 길.</p></div>
+        <div class="card"><span class="ico">🛸</span><h3>생명체 탐사</h3><p>외계행성을 찾는 방법과 거주 가능 영역 이야기.</p></div>
+      </div>
+    </section>
+
+    <section class="block" id="class">
+      <h2>수업 흐름</h2>
+      <p class="sub">60~90분 기준입니다.</p>
+      <ol class="steps">
+        <li><b>하늘 보기</b> — 오늘의 우주 사진 한 장으로 시작합니다.</li>
+        <li><b>질문 만들기</b> — 궁금한 점을 각자 적습니다.</li>
+        <li><b>탐구하기</b> — 모형·실험·자료로 확인합니다.</li>
+        <li><b>문제 풀기</b> — 오른쪽 문제 카드로 이해도를 점검합니다.</li>
+        <li><b>한 문장 정리</b> — 알게 된 것을 내 말로 적습니다.</li>
+      </ol>
+    </section>
+
+    <section class="block" id="contact">
+      <h2>문의</h2>
+      <p class="sub">대상, 인원, 수업 시간을 알려주시면 맞춰 구성해 드립니다.</p>
+      <div class="card"><p>이메일 · 연락처를 이곳에 적어주세요.</p></div>
+    </section>
+  </main>
+
+  <!-- ══ 사이드바: 문제 카드 블록 ══ -->
+  <aside>
+    <div class="side-head">
+      <h2>오늘의 우주 문제</h2>
+      <small id="scoreline">0 / 4</small>
+    </div>
+
+    <div class="quiz" data-answer="1">
+      <div class="meta"><span class="q-no">Q 01</span><span class="q-lv">기초</span></div>
+      <h4>태양계에서 가장 큰 행성은 무엇일까요?</h4>
+      <ul class="choices">
+        <li><button>지구</button></li>
+        <li><button>목성</button></li>
+        <li><button>토성</button></li>
+      </ul>
+      <div class="answer"><b>정답: 목성</b> — 지름이 지구의 약 11배로, 태양계 행성 중 가장 큽니다.</div>
+    </div>
+
+    <div class="quiz" data-answer="2">
+      <div class="meta"><span class="q-no">Q 02</span><span class="q-lv">기초</span></div>
+      <h4>'1광년'은 무엇을 나타내는 단위일까요?</h4>
+      <ul class="choices">
+        <li><button>빛이 1년 동안 가는 시간</button></li>
+        <li><button>별이 1년 동안 움직인 각도</button></li>
+        <li><button>빛이 1년 동안 가는 거리</button></li>
+      </ul>
+      <div class="answer"><b>정답: 빛이 1년 동안 가는 거리</b> — 시간이 아니라 거리 단위입니다. 약 9조 4600억 km예요.</div>
+    </div>
+
+    <div class="quiz" data-answer="0">
+      <div class="meta"><span class="q-no">Q 03</span><span class="q-lv">중급</span></div>
+      <h4>달에서는 왜 발자국이 오래 남을까요?</h4>
+      <ul class="choices">
+        <li><button>공기와 물이 거의 없어서</button></li>
+        <li><button>중력이 너무 세서</button></li>
+        <li><button>온도가 항상 낮아서</button></li>
+      </ul>
+      <div class="answer"><b>정답: 공기와 물이 거의 없어서</b> — 바람과 비가 없으니 흔적을 지울 것이 없습니다.</div>
+    </div>
+
+    <div class="quiz" data-answer="1">
+      <div class="meta"><span class="q-no">Q 04</span><span class="q-lv hard">심화</span></div>
+      <h4>인공위성이 지구로 떨어지지 않는 이유에 가장 가까운 설명은?</h4>
+      <ul class="choices">
+        <li><button>지구 중력이 닿지 않는 곳에 있어서</button></li>
+        <li><button>계속 떨어지면서 동시에 빠르게 앞으로 나아가서</button></li>
+        <li><button>로켓을 계속 켜 두어서</button></li>
+      </ul>
+      <div class="answer"><b>정답: 계속 떨어지면서 앞으로 나아가서</b> — 떨어지는 속도와 전진 속도가 맞물려 지구를 계속 돌게 됩니다.</div>
+    </div>
+
+    <div class="side-foot">
+      문제는 수업 주제에 맞춰 교체할 수 있습니다.<br>
+      현재 점수 <span class="score" id="scorebig">0점</span>
+    </div>
+  </aside>
+
+</div>
+</div>
+
+<footer><div class="shell">© 2026 COSMOS 우주과학 수업 · 수업용으로 제작된 페이지입니다.</div></footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

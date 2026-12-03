@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>태양계 3D — COSMOS 우주과학</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/solar3d.css">
+</head>
+<body class="page-3d">
+<div class="stars"></div>
+
+<header>
+  <div class="shell">
+    <nav>
+      <a class="logo" href="index.html">COS<span>MOS</span></a>
+      <a href="index.html#about">소개</a>
+      <a href="solar.html">태양계</a>
+      <a class="on" href="solar3d.html">태양계 3D</a>
+      <a href="index.html#topics">탐구 주제</a>
+      <a href="index.html#contact">문의</a>
+    </nav>
+  </div>
+</header>
+
+<!-- 3D 무대 -->
+<div class="stage" id="stage">
+  <canvas id="scene"></canvas>
+  <div class="labels" id="labels"></div>
+
+  <!-- 불러오는 중 / 오류 -->
+  <div class="stage-msg" id="stageMsg">
+    <div class="spinner"></div>
+    <p>우주를 불러오는 중…</p>
+  </div>
+
+  <!-- 왼쪽 위: 안내 -->
+  <div class="hint" id="hint">
+    <b>드래그</b> 돌려보기 · <b>휠</b> 확대·축소 · <b>행성 클릭</b> 자세히 보기
+  </div>
+
+  <!-- 아래: 조작 패널 -->
+  <div class="panel" id="panel">
+    <button class="p-btn primary" id="playBtn" aria-pressed="true">❚❚ 멈춤</button>
+
+    <label class="p-range">
+      <span>속도</span>
+      <input type="range" id="speed" min="0" max="3" step="0.05" value="1">
+      <b id="speedVal">1.0×</b>
+    </label>
+
+    <div class="p-toggles">
+      <button class="p-chip on" data-toggle="orbits">궤도선</button>
+      <button class="p-chip on" data-toggle="labels">이름표</button>
+      <button class="p-chip on" data-toggle="belt">소행성대</button>
+    </div>
+
+    <select class="p-select" id="goto" aria-label="행성으로 이동">
+      <option value="">행성으로 이동…</option>
+    </select>
+  </div>
+
+  <!-- 오른쪽: 행성 정보 -->
+  <aside class="info" id="info" hidden>
+    <button class="info-x" id="infoX" aria-label="닫기">✕</button>
+    <span class="info-en" id="infoEn">MERCURY</span>
+    <h3 id="infoName">수성</h3>
+    <p id="infoDesc"></p>
+    <dl class="info-facts" id="infoFacts"></dl>
+    <a class="info-more" href="solar.html#planets">카드로 자세히 보기 →</a>
+  </aside>
+</div>
+
+<div class="shell">
+  <section class="block" id="about3d">
+    <h2>이 화면으로 할 수 있는 것</h2>
+    <p class="sub">수업에서 바로 써먹을 수 있는 세 가지입니다.</p>
+    <div class="grid">
+      <div class="card"><span class="ico">🪐</span><h3>공전 속도 비교</h3>
+        <p>속도를 올리면 안쪽 행성이 훨씬 빨리 도는 게 눈에 보입니다. "왜 수성이 더 빠를까?"로 이어가 보세요.</p></div>
+      <div class="card"><span class="ico">📏</span><h3>거리 감각</h3>
+        <p>목성 바깥으로 갈수록 간격이 확 벌어집니다. 태양계가 대부분 '빈 공간'이라는 걸 느낄 수 있어요.</p></div>
+      <div class="card"><span class="ico">🔭</span><h3>행성 관찰</h3>
+        <p>행성을 클릭하면 가까이 다가가고, 크기·거리·공전 주기를 바로 확인할 수 있습니다.</p></div>
+    </div>
+    <p class="note3d">
+      화면의 <b>크기와 거리는 실제 비율이 아닙니다.</b> 실제 비율로 그리면 행성이 점보다 작아져
+      화면에서 보이지 않기 때문에, 보기 좋게 줄여서 배치했습니다. 공전 주기의 <b>비율</b>은 실제와 같게 맞췄습니다.
+    </p>
+  </section>
+</div>
+
+<footer><div class="shell">© 2026 COSMOS 우주과학 수업 · 수업용으로 제작된 페이지입니다.</div></footer>
+
+<script type="importmap">
+{ "imports": { "three": "./js/vendor/three.module.js" } }
+</script>
+<script type="module" src="js/solar3d.js"></script>
+</body>
+</html>
